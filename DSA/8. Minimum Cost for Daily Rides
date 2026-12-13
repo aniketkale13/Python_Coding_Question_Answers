@@ -1,0 +1,16 @@
+N = 5
+rides = [2, 5, 1, 6, 3]
+f = 10
+P = 40
+
+total_cost = 0
+
+for ride in rides:
+
+    individual_cost = ride * f
+
+    daily_cost = min(individual_cost, P)
+
+    total_cost += daily_cost
+
+print(total_cost)
