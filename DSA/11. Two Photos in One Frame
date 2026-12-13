@@ -1,0 +1,20 @@
+from bisect import bisect_right
+
+N = 5
+arr = [3, 5, 2, 8, 6]
+W = 10
+
+arr.sort()
+ans = -1
+
+for i in range(N - 1):
+
+    remaining = W - arr[i]
+
+    j = bisect_right(arr, remaining, i + 1) - 1
+
+    if j > i:
+        total = arr[i] + arr[j]
+        ans = max(ans, total)
+
+print(ans)
