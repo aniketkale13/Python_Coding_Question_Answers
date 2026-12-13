@@ -1,0 +1,21 @@
+B = 6
+F = 4
+X = 3
+Y = 5
+
+max_earnings = 0
+
+max_club = min(B // 3, F // 2)
+
+for club in range(max_club + 1):
+
+    remaining_bread = B - club * 3
+    remaining_filling = F - club * 2
+
+    plain = min(remaining_bread // 2, remaining_filling)
+
+    earnings = plain * X + club * Y
+
+    max_earnings = max(max_earnings, earnings)
+
+print(max_earnings)
