@@ -1,0 +1,25 @@
+N = 5
+arr = [2, 4, 6, 8, 10]
+K = 2
+R = 2
+
+arr.sort()
+min_cost = float('inf')
+
+for i in range(K + 1):
+
+    before = sum(arr[:i])
+    remaining = K - i
+
+    start = i + R
+    end = start + remaining
+
+    if remaining == 0:
+        min_cost = min(min_cost, before)
+
+    elif end <= N:
+        after = sum(arr[start:end]) / 2
+        total = before + after
+        min_cost = min(min_cost, total)
+
+print(min_cost)
