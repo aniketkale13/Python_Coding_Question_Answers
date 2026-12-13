@@ -1,0 +1,23 @@
+def max_clothes(N, arr, L, K):
+    left = 0
+    total_width = 0
+    max_count = 0
+
+    for right in range(N):
+        total_width += arr[right]
+
+        while total_width > L or right - left + 2 > K:
+            total_width -= arr[left]
+            left += 1
+
+        max_count = max(max_count, right - left + 1)
+
+    return max_count
+
+
+N = int(input())
+arr = list(map(int, input().split()))
+L = int(input())
+K = int(input())
+
+print(max_clothes(N, arr, L, K))
