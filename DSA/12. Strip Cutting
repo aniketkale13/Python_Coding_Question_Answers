@@ -1,0 +1,41 @@
+n = 4 
+k = 3 
+l = 3
+
+strips = [6 ,7, 3, 2]
+
+count = 0 
+divisible = []
+remainaing = 0 
+for s in strips:
+  if s == l:
+    count += 1
+  elif s > l:
+    if s % l == 0:
+      divisible.append(s//l)
+    else:
+      remainaing += s//l
+
+divisible.sort()
+
+for pieces in divisible:
+  cuts = pieces - 1
+  
+  if k >= cuts:
+    count += pieces
+    k -= cuts 
+
+  else:
+    count += k
+    k = 0 
+    break 
+
+count += min(k,remainaing)
+print(count)
+  
+
+
+
+
+
+  
