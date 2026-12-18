@@ -1,0 +1,108 @@
+import sys
+from math import gcd
+
+def main():
+    data = list(map(int, sys.stdin.read().split()))
+
+    n = data[0]
+    p = data[1]
+
+    a = data[2:2+n]
+
+    q = data[2+n]
+    idx = n + 4
+
+    # Normalize elements
+    arr = [x // p if x % p == 0 else 0 for x in a]
+
+    count = sum(x % p == 0 for x in a)
+
+    # Build segment tree
+    size = 1
+    while size < n:
+        size *= 2
+
+    tree = [0] * (2 * size)
+
+    for i in range(n):
+        tree[size+i] = arr[i]
+
+    for i in range(size-1, 0, -1):
+        tree[i] = gcd(tree[2*i], tree[2*i+1])
+
+    # Update segment tree
+    def update(i, value):
+        i += size
+        tree[i] = value
+
+        while i > 1:
+            i //= 2
+            tree[i] = gcd(tree[2*i], tree[2*i+1])
+
+    # Find GCD of a range [left, right)
+    def query(left, right):
+        left += size
+        right += size
+        result = 0
+
+        while left < right:
+            if left % 2 == 1:
+                result = gcd(result, tree[left])
+                left += 1
+
+            if right % 2 == 1:
+                right -= 1
+                result = gcd(result, tree[right])
+
+            left //= 2
+            right //= 2
+
+        return result
+
+    def is_good():
+        if n == 1 or tree[1] != 1:
+            return False
+
+        if count < n:
+            return True
+
+        # Mathematical shortcut
+        if n > arr[0].bit_length():
+            return True
+
+        # Check GCD after excluding one element
+        for i in range(n):
+            left = query(0, i)
+            right = query(i+1, n)
+
+            if gcd(left, right) == 1:
+                return True
+
+        return False
+
+    ans = 0
+
+    for _ in range(q):
+        i = data[idx] - 1
+        j = data[idx+1]
+        idx += 2
+
+        if a[i] % p == 0:
+            count -= 1
+
+        a[i] = j
+
+        if j % p == 0:
+            count += 1
+            arr[i] = j // p
+        else:
+            arr[i] = 0
+
+        update(i, arr[i])
+
+        if is_good():
+            ans += 1
+
+    print(ans)
+
+main()
