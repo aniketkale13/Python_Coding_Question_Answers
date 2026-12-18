@@ -1,0 +1,39 @@
+import sys
+
+def main():
+    data = sys.stdin.read().split()
+
+    n = int(data[0])
+    r = int(data[1])
+    b = int(data[2])
+
+    count = 0
+    required = []
+
+    idx = 3
+
+    for i in range(n):
+        stickers = int(data[idx])
+        limit = int(data[idx+1])
+        idx += 2
+
+        need = r - stickers
+
+        if need <= 0:
+            count += 1
+
+        elif need <= limit:
+            required.append(need)
+
+    required.sort()
+
+    for need in required:
+        if b >= need:
+            b -= need
+            count += 1
+        else:
+            break
+
+    print(count)
+
+main()
