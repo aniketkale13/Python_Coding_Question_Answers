@@ -1,0 +1,36 @@
+import sys
+
+def main():
+    data = sys.stdin.read().split()
+
+    r = int(data[0])
+    paint = list(map(int, data[1:r+1]))
+
+    s = int(data[r+1])
+    cs = int(data[r+2])
+
+    l = int(data[r+3])
+    cl = int(data[r+4])
+
+    total_cost = 0
+
+    for p in paint:
+        min_cost = float('inf')
+
+        max_large = (p + l - 1) // l
+
+        for large in range(max_large + 1):
+
+            remaining = max(0, p - large * l)
+
+            small = (remaining + s - 1) // s
+
+            cost = large * cl + small * cs
+
+            min_cost = min(min_cost, cost)
+
+        total_cost += min_cost
+
+    print(total_cost)
+
+main()
