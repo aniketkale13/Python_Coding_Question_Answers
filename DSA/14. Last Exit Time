@@ -1,0 +1,56 @@
+import sys
+
+def main():
+    data = sys.stdin.read().split()
+    n = int(data[0])
+
+    delay = []
+    speed = []
+    isQuick = []
+
+    idx = 1
+
+    for i in range(n):
+        delay.append(int(data[idx]))
+        speed.append(int(data[idx+1]))
+        isQuick.append(int(data[idx+2]))
+        idx += 3
+
+    m = int(data[idx])
+    idx += 1
+
+    items = list(map(int, data[idx:idx+m]))
+    idx += m
+
+    k = int(data[idx])
+
+    last_exit = 0
+
+    for x in items:
+        best_lane = -1
+        best_time = float('inf')
+
+        for i in range(n):
+
+            if isQuick[i] == 1 and x > k:
+                continue
+
+            service_time = (x + speed[i] - 1) // speed[i]
+
+            finish_time = delay[i] + service_time
+
+            if finish_time < best_time:
+                best_time = finish_time
+                best_lane = i
+
+        if best_lane == -1:
+            print(-1)
+            return
+
+        delay[best_lane] = best_time
+
+        last_exit = max(last_exit, best_time)
+
+    print(last_exit)
+
+main()
